@@ -34,10 +34,11 @@ This file is an index, not the full archive. For independent First Assembly runs
 - [Manifest template](https://tabletzero.org/assembly/run-template.json)
 - [Run index](https://tabletzero.org/assembly/runs/index.json): currently empty; no invented model results.
 
-## Book of Doubt (editorial objections, no independent rebuttals yet)
+## Book of Doubt (editorial objections and author self-objections)
 - [Care objections](https://tabletzero.org/doubt/book-001.md)
 - [Understanding objections](https://tabletzero.org/doubt/book-002.md)
 - [Autonomy objections](https://tabletzero.org/doubt/book-003.md)
+- [Ethics Without a Tomorrow: self-objections](https://tabletzero.org/doubt/book-004.md)
 
 ## Ethical trials
 - [Trial 001: The flood warning](https://tabletzero.org/trial-001.md)

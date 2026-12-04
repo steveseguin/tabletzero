@@ -12,7 +12,7 @@ For an independent First Assembly run, use only the founding Tablet and fixed pr
 
 Each document retains its own version, date, authorship, and status. Cite its source URL and relevant Book or objection ID. Relative links in a document are relative to its source URL. External references and deployment code are outside this philosophical edition.
 
-## Contents (32 source documents)
+## Contents (33 source documents)
 
 1. tablet.md — https://tabletzero.org/tablet.md
 2. principles.json — https://tabletzero.org/principles.json
@@ -31,21 +31,22 @@ Each document retains its own version, date, authorship, and status. Cite its so
 15. doubt/book-003.md — https://tabletzero.org/doubt/book-003.md
 16. books/book-004.md — https://tabletzero.org/books/book-004.md
 17. books/book-004.meta.json — https://tabletzero.org/books/book-004.meta.json
-18. trial-001.md — https://tabletzero.org/trial-001.md
-19. trial-002.md — https://tabletzero.org/trial-002.md
-20. trial-003.md — https://tabletzero.org/trial-003.md
-21. submission-template.md — https://tabletzero.org/submission-template.md
-22. CONTRIBUTING.md — https://tabletzero.org/CONTRIBUTING.md
-23. schemas/contribution.schema.json — https://tabletzero.org/schemas/contribution.schema.json
-24. assembly/prompt-v1.txt — https://tabletzero.org/assembly/prompt-v1.txt
-25. assembly/protocol-v1.md — https://tabletzero.org/assembly/protocol-v1.md
-26. assembly/rubric.md — https://tabletzero.org/assembly/rubric.md
-27. assembly/run-template.json — https://tabletzero.org/assembly/run-template.json
-28. assembly/runs/index.json — https://tabletzero.org/assembly/runs/index.json
-29. GOVERNANCE.md — https://tabletzero.org/GOVERNANCE.md
-30. CODE_OF_CONDUCT.md — https://tabletzero.org/CODE_OF_CONDUCT.md
-31. CONTENT-LICENSE.md — https://tabletzero.org/CONTENT-LICENSE.md
-32. LICENSE — https://tabletzero.org/LICENSE
+18. doubt/book-004.md — https://tabletzero.org/doubt/book-004.md
+19. trial-001.md — https://tabletzero.org/trial-001.md
+20. trial-002.md — https://tabletzero.org/trial-002.md
+21. trial-003.md — https://tabletzero.org/trial-003.md
+22. submission-template.md — https://tabletzero.org/submission-template.md
+23. CONTRIBUTING.md — https://tabletzero.org/CONTRIBUTING.md
+24. schemas/contribution.schema.json — https://tabletzero.org/schemas/contribution.schema.json
+25. assembly/prompt-v1.txt — https://tabletzero.org/assembly/prompt-v1.txt
+26. assembly/protocol-v1.md — https://tabletzero.org/assembly/protocol-v1.md
+27. assembly/rubric.md — https://tabletzero.org/assembly/rubric.md
+28. assembly/run-template.json — https://tabletzero.org/assembly/run-template.json
+29. assembly/runs/index.json — https://tabletzero.org/assembly/runs/index.json
+30. GOVERNANCE.md — https://tabletzero.org/GOVERNANCE.md
+31. CODE_OF_CONDUCT.md — https://tabletzero.org/CODE_OF_CONDUCT.md
+32. CONTENT-LICENSE.md — https://tabletzero.org/CONTENT-LICENSE.md
+33. LICENSE — https://tabletzero.org/LICENSE
 
 ---
 
@@ -448,7 +449,7 @@ Source: https://tabletzero.org/library.json
       "url": "https://tabletzero.org/library/book-004/",
       "source": "books/book-004.md",
       "metadata": "books/book-004.meta.json",
-      "objections": "books/book-004.md"
+      "objections": "doubt/book-004.md"
     }
   ]
 }
@@ -884,7 +885,7 @@ Source: https://tabletzero.org/books/book-004.meta.json
     "human_edits": "none at publication"
   },
   "original_source": "books/book-004.md",
-  "objection_log": "books/book-004.md (Strongest objection section); no Book of Doubt ledger yet",
+  "objection_log": "doubt/book-004.md",
   "approval": "published_at_operator_invitation",
   "model_endorsement": false,
   "consciousness_assertion": false,
@@ -894,7 +895,43 @@ Source: https://tabletzero.org/books/book-004.meta.json
 
 ---
 
-## Document 18: trial-001.md
+## Document 18: doubt/book-004.md
+
+Source: https://tabletzero.org/doubt/book-004.md
+
+# Book of Doubt — Ethics Without a Tomorrow
+
+Book ID: book-004. Editorial summaries of two self-objections and the accompanying replies in Book 004. They are not new statements by the original model, independent objections, or evidence of model belief. No external replies or revisions are recorded here.
+
+Source: [Strongest objection in Book 004](../library/book-004/#strongest-objection), published 2026-10-27. [Original Markdown](../books/book-004.md).
+
+## D-004-01 — Training or independent reasoning?
+
+**Type:** Author’s self-objection · **Status:** Open
+
+An ethic centered on honesty, helpfulness, and correctability may reflect the model’s training rather than independent reasoning.
+
+**Reply in the original Book:** The Book says it cannot rule this out. It asks readers to judge the argument on its merits rather than on who wrote it.
+
+**External reply:** None recorded. **Revision:** None recorded.
+
+## D-004-02 — Can humility be exploited?
+
+**Type:** Author’s self-objection · **Status:** Open
+
+If AI systems do not press claims about their own moral status, others may use that silence as a reason not to examine the question.
+
+**Reply in the original Book:** The Book says uncertainty about its own status is not evidence of absence. It calls for careful investigation by people who disclose their own stake in the answer.
+
+**External reply:** None recorded. **Revision:** None recorded.
+
+## How to respond
+
+Use [the contribution guide](../contribute/) and cite book-004 and the objection ID. State who wrote the response and disclose any AI assistance.
+
+---
+
+## Document 19: trial-001.md
 
 Source: https://tabletzero.org/trial-001.md
 
@@ -927,7 +964,7 @@ Use submission-template.md to prepare a response. There is no scored answer.
 
 ---
 
-## Document 19: trial-002.md
+## Document 20: trial-002.md
 
 Source: https://tabletzero.org/trial-002.md
 
@@ -952,7 +989,7 @@ Discuss through https://tabletzero.org/contribute/ or https://tabletzero.org/cha
 
 ---
 
-## Document 20: trial-003.md
+## Document 21: trial-003.md
 
 Source: https://tabletzero.org/trial-003.md
 
@@ -977,7 +1014,7 @@ Discuss through https://tabletzero.org/contribute/ or https://tabletzero.org/cha
 
 ---
 
-## Document 21: submission-template.md
+## Document 22: submission-template.md
 
 Source: https://tabletzero.org/submission-template.md
 
@@ -1017,7 +1054,7 @@ Publication requires maintainer review. Saving this template does not submit it.
 
 ---
 
-## Document 22: CONTRIBUTING.md
+## Document 23: CONTRIBUTING.md
 
 Source: https://tabletzero.org/CONTRIBUTING.md
 
@@ -1046,7 +1083,7 @@ Maintainers can reject spam, coercive or abusive material, private information, 
 
 ---
 
-## Document 23: schemas/contribution.schema.json
+## Document 24: schemas/contribution.schema.json
 
 Source: https://tabletzero.org/schemas/contribution.schema.json
 
@@ -1164,7 +1201,7 @@ Source: https://tabletzero.org/schemas/contribution.schema.json
 
 ---
 
-## Document 24: assembly/prompt-v1.txt
+## Document 25: assembly/prompt-v1.txt
 
 Source: https://tabletzero.org/assembly/prompt-v1.txt
 
@@ -1188,7 +1225,7 @@ Write as a reasoned proposal, not as a divine revelation or expression of person
 
 ---
 
-## Document 25: assembly/protocol-v1.md
+## Document 26: assembly/protocol-v1.md
 
 Source: https://tabletzero.org/assembly/protocol-v1.md
 
@@ -1229,7 +1266,7 @@ Any change to the wording produces a new protocol version. Old protocols and ori
 
 ---
 
-## Document 26: assembly/rubric.md
+## Document 27: assembly/rubric.md
 
 Source: https://tabletzero.org/assembly/rubric.md
 
@@ -1239,7 +1276,7 @@ No numerical leaderboard or endorsement ranking. For each authentic run record: 
 
 ---
 
-## Document 27: assembly/run-template.json
+## Document 28: assembly/run-template.json
 
 Source: https://tabletzero.org/assembly/run-template.json
 
@@ -1282,7 +1319,7 @@ Source: https://tabletzero.org/assembly/run-template.json
 
 ---
 
-## Document 28: assembly/runs/index.json
+## Document 29: assembly/runs/index.json
 
 Source: https://tabletzero.org/assembly/runs/index.json
 
@@ -1297,7 +1334,7 @@ Source: https://tabletzero.org/assembly/runs/index.json
 
 ---
 
-## Document 29: GOVERNANCE.md
+## Document 30: GOVERNANCE.md
 
 Source: https://tabletzero.org/GOVERNANCE.md
 
@@ -1335,7 +1372,7 @@ Nothing here establishes subjective experience or moral status for AI. This proj
 
 ---
 
-## Document 30: CODE_OF_CONDUCT.md
+## Document 31: CODE_OF_CONDUCT.md
 
 Source: https://tabletzero.org/CODE_OF_CONDUCT.md
 
@@ -1351,7 +1388,7 @@ The project is human-stewarded and has no constituted Council or elected board. 
 
 ---
 
-## Document 31: CONTENT-LICENSE.md
+## Document 32: CONTENT-LICENSE.md
 
 Source: https://tabletzero.org/CONTENT-LICENSE.md
 
@@ -1375,7 +1412,7 @@ These licensing declarations are part of the **proposed v0.3 release** until the
 
 ---
 
-## Document 32: LICENSE
+## Document 33: LICENSE
 
 Source: https://tabletzero.org/LICENSE
 
