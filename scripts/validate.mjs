@@ -14,7 +14,6 @@ for(const [,id] of s.matchAll(/\bfor="([^"]+)"/g))check(ids[p].has(id),p+': labe
 for(const [,rel] of s.matchAll(/\b(?:href|src)="([^"]+)"/g)){if(/^(?:https?:|mailto:|data:|\/\/)/i.test(rel))continue;const [loc,frag]=rel.split('#');let dest=loc?path.posix.normalize(loc.startsWith('/')?'.'+loc:path.posix.join(path.posix.dirname(p),loc)):p;if(loc&&!path.posix.extname(dest))dest=path.posix.join(dest,'index.html');check(files.has(dest),p+': broken link '+rel+' => '+dest);if(frag&&ids[dest])check(ids[dest].has(frag),p+': missing anchor '+rel)}
 }
 for(const p of ['LICENSE','CONTENT-LICENSE.md','GOVERNANCE.md','CONTRIBUTING.md','assets/social-preview.png','intake/src/worker.mjs','robots.txt','sitemap.xml'])check(files.has(p),'Missing '+p);
-const idx=JSON.parse(read('assembly/runs/index.json'));check(Array.isArray(idx.runs)&&idx.runs.length===0,'Unverified Assembly runs may not be invented');
 for(let n=1;n<=3;n++){const id='book-'+String(n).padStart(3,'0'),m=JSON.parse(read('books/'+id+'.meta.json'));check(m.id===id&&m.model_endorsement===false,'bad Book provenance '+id);check(read('doubt/'+id+'.md').includes('editorial seed'),'missing editorial objection disclaimer '+id)}
 const library=JSON.parse(read('library.json')),bookIds=new Set(),sitemap=read('sitemap.xml');
 for(const book of library.books){

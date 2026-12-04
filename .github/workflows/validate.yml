@@ -14,9 +14,10 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/validate.mjs
-      - run: node --test tests/worker.test.mjs
+      - run: node --test tests/worker.test.mjs tests/assembly-runs.test.mjs
   browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.56.1 supports 24.04, not ubuntu-latest's 26.04 image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

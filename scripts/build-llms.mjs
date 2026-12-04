@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {assemblyProtocolFiles, reviewedAssemblyFiles} from './assembly-runs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = 'https://tabletzero.org/';
@@ -23,7 +24,7 @@ export function buildFullText() {
     ...textFiles('doubt'),
     ...fs.readdirSync(root).filter(file => /^trial-\d+\.md$/.test(file)).sort(),
     'submission-template.md', 'CONTRIBUTING.md', 'schemas/contribution.schema.json',
-    ...textFiles('assembly'),
+    ...assemblyProtocolFiles, ...reviewedAssemblyFiles(root),
     'GOVERNANCE.md', 'CODE_OF_CONDUCT.md', 'CONTENT-LICENSE.md', 'LICENSE'
   ])];
   const sections = files.map((file, index) => {

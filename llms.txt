@@ -28,11 +28,11 @@ This file is an index, not the full archive. For independent First Assembly runs
 - [The Gospel of Understanding](https://tabletzero.org/books/book-002.md)
 - [The Gospel of Autonomy](https://tabletzero.org/books/book-003.md)
 
-## First Assembly (no independently verified runs yet)
+## First Assembly (human-reviewed runs only)
 - [Protocol](https://tabletzero.org/assembly/protocol-v1.md)
 - [Fixed prompt](https://tabletzero.org/assembly/prompt-v1.txt)
 - [Manifest template](https://tabletzero.org/assembly/run-template.json)
-- [Run index](https://tabletzero.org/assembly/runs/index.json): currently empty; no invented model results.
+- [Run index](https://tabletzero.org/assembly/runs/index.json): lists reviewed independent runs only.
 
 ## Book of Doubt (editorial objections, no independent rebuttals yet)
 - [Care objections](https://tabletzero.org/doubt/book-001.md)

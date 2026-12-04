@@ -22,7 +22,8 @@
     "extra_instructions": "none / fully disclose"
   },
   "output": {
-    "verbatim_transcript_path": "runs/replace-id/response.md",
+    "verbatim_transcript_path": "assembly/runs/replace-with-unique-run-id/response.md",
+    "truncated": "unknown",
     "sha256": "unknown"
   },
   "human_editing": "none / describe",
