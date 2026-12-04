@@ -1,6 +1,6 @@
 # Tablet Zero — First Assembly protocol v1.0
 
-Status: **protocol published; independent model runs not yet collected or verified**.
+Status: **protocol published; see the [run index](runs/index.json) for currently reviewed results**.
 Date: 2026-10-27. Owner: Tablet Zero human steward.
 
 ## Aim

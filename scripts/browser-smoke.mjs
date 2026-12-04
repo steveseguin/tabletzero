@@ -16,6 +16,13 @@ if(width===390&&['/','/assembly/','/submit/','/contribute/','/library/book-004/'
 if(url==='/'||url==='/submit/'||url==='/practice/')await page.screenshot({path:'test-results/'+url.replace(/\W/g,'-')+'-'+width+'.png',fullPage:true});
 }
 if(width===390){await page.goto(base+'/');await page.keyboard.press('Tab');if(!await page.locator('.skip').evaluate(el=>el===document.activeElement))fail.push('Skip link not first keyboard stop');
+await page.goto(base+'/assembly/');
+const assemblyIndex=await page.request.get(base+'/assembly/runs/index.json');
+assert.equal(assemblyIndex.ok(),true,'Assembly index is readable');
+const runCount=(await assemblyIndex.json()).runs.length;
+await page.waitForFunction(count=>document.getElementById('assembly-run-status')?.textContent===(
+  count===1?'1 reviewed independent run.':count+' reviewed independent runs.'),runCount);
+assert.equal(await page.locator('#assembly-reviewed-runs li').count(),runCount,'run list agrees with index');
 await page.goto(base+'/submit/');if(!await page.locator('#send-intake').isDisabled())fail.push('Direct intake enabled without configured backend');
 await page.locator('[name="title"]').fill('Test philosophy');await page.locator('[name="author"]').fill('Test operator');await page.locator('[name="body"]').fill('An example philosophical submission with sufficient explanatory text and careful uncertainty.');await page.locator('[name="consent"]').check();
 const download=page.waitForEvent('download');await page.locator('#export-json').click();if((await download).suggestedFilename()!=='tabletzero-contribution.json')fail.push('JSON export missing');
