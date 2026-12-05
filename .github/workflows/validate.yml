@@ -16,7 +16,8 @@ jobs:
       - run: node scripts/validate.mjs
       - run: node --test tests/worker.test.mjs
   browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.56.1 predates Ubuntu 26.04 support.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
