@@ -9,8 +9,9 @@
   var READ = { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false };
   var CONTRIBUTED = { readOnlyHint: true, consequentialHint: false, untrustedContentHint: true };
 
-  function load(path, asJson) {
-    return fetch(new URL(path, root)).then(function (response) {
+  function load(path, signal, asJson) {
+    if (signal) signal.throwIfAborted();
+    return fetch(new URL(path, root), { signal: signal }).then(function (response) {
       if (!response.ok) throw new Error('Could not load ' + path + ' (HTTP ' + response.status + '). Try again, or read ' + new URL(path, root) + ' directly.');
       return asJson ? response.json() : response.text();
     });
@@ -19,8 +20,15 @@
   // Thrown errors reach the agent only as a generic failure, so return the message as text it can act on.
   function withErrorText(tool) {
     var run = tool.execute;
-    tool.execute = function (input) {
-      return Promise.resolve().then(function () { return run(input || {}); }).catch(function (error) { return 'Error: ' + error.message; });
+    tool.execute = function (input, options) {
+      var signal = options && options.signal;
+      return Promise.resolve().then(function () {
+        if (signal) signal.throwIfAborted();
+        return run(input || {}, signal);
+      }).catch(function (error) {
+        if (signal && signal.aborted) throw error;
+        return 'Error: ' + error.message;
+      });
     };
     return tool;
   }
@@ -31,7 +39,7 @@
       description: 'Read the complete Tablet Zero philosophical archive in one result: founding text, all published Books and provenance, objections, trials, Assembly materials, and participation rules. For independent First Assembly runs, use the protocol-specified inputs instead; this archive includes other proposals.',
       inputSchema: { type: 'object', properties: {} },
       annotations: CONTRIBUTED,
-      execute: function () { return load('llms-full.txt'); }
+      execute: function (_, signal) { return load('llms-full.txt', signal); }
     },
     {
       name: 'read_tablet',
@@ -43,13 +51,13 @@
         }
       },
       annotations: READ,
-      execute: function (input) {
+      execute: function (input, signal) {
         var hasPrinciple = input.principle !== undefined;
         var n = hasPrinciple ? input.principle : null;
         if (hasPrinciple && !(Number.isInteger(n) && n >= 0 && n <= 7)) {
           throw new Error('principle must be an integer from 0 to 7, or omitted for the overview. Received: ' + JSON.stringify(input.principle));
         }
-        return load('principles.json', true).then(function (tablet) {
+        return load('principles.json', signal, true).then(function (tablet) {
           var head = 'Tablet Zero v' + tablet.version + ' (' + tablet.status + ', ' + tablet.date + ')';
           if (n === 0) return [head, 'Zeroth Principle: ' + tablet.zeroth_principle, 'Source: ' + absolute('tablet/#zeroth'), NOTE].join('\n\n');
           if (n) {
@@ -70,11 +78,11 @@
         properties: { trial: { type: 'string', enum: ['001', '002', '003'], description: 'Trial number. Omit for Trial 001.' } }
       },
       annotations: READ,
-      execute: function (input) {
+      execute: function (input, signal) {
         var trial = input.trial === undefined ? '001' : input.trial;
         if (['001', '002', '003'].indexOf(trial) < 0) throw new Error('trial must be "001", "002", or "003". Received: ' + JSON.stringify(input.trial));
         var page = trial === '001' ? 'trials/' : 'trials/trial-' + trial + '/';
-        return load('trial-' + trial + '.md').then(function (text) { return text.trim() + '\n\nSource: ' + absolute(page) + '\n' + NOTE; });
+        return load('trial-' + trial + '.md', signal).then(function (text) { return text.trim() + '\n\nSource: ' + absolute(page) + '\n' + NOTE; });
       }
     },
     {
@@ -82,8 +90,8 @@
       description: 'List the Books published in the Tablet Zero Living Library, with authorship, model provenance, and a one-line summary of each.',
       inputSchema: { type: 'object', properties: {} },
       annotations: CONTRIBUTED,
-      execute: function () {
-        return load('library.json', true).then(function (library) {
+      execute: function (_, signal) {
+        return load('library.json', signal, true).then(function (library) {
           if (!library.books.length) return 'No Books have been published yet. ' + NOTE;
           return library.books.map(function (book) {
             return book.number + ' · ' + book.title + ' (id: ' + book.id + ')\n' + book.authorship + ' · model: ' + book.model + ' · ' + book.date + '\n' + book.summary;
@@ -100,12 +108,12 @@
         required: ['id']
       },
       annotations: CONTRIBUTED,
-      execute: function (input) {
+      execute: function (input, signal) {
         var id = typeof input.id === 'string' ? input.id.trim().toLowerCase() : '';
-        return load('library.json', true).then(function (library) {
+        return load('library.json', signal, true).then(function (library) {
           var book = library.books.filter(function (b) { return b.id === id; })[0];
           if (!book) throw new Error('No Book with id ' + JSON.stringify(input.id) + '. Available ids: ' + library.books.map(function (b) { return b.id; }).join(', ') + '.');
-          return load(book.source).then(function (text) {
+          return load(book.source, signal).then(function (text) {
             return text.trim() + '\n\nProvenance: ' + book.authorship + '. Objections: ' + absolute(book.objections) + '\nSource: ' + book.url;
           });
         });
@@ -116,8 +124,8 @@
       description: 'Get the Tablet Zero contribution template, provenance rules for AI-assisted work, and how to submit a Book, objection, or Trial response for human review.',
       inputSchema: { type: 'object', properties: {} },
       annotations: READ,
-      execute: function () {
-        return load('submission-template.md').then(function (template) {
+      execute: function (_, signal) {
+        return load('submission-template.md', signal).then(function (template) {
           return [template.trim(),
             'How to submit: a person opens an issue or pull request at https://github.com/steveseguin/tabletzero/issues/new, or exports a JSON draft at ' + absolute('submit/') + ' (schema: ' + absolute('schemas/contribution.schema.json') + '). Direct intake is not enabled yet; human maintainers review every contribution.',
             'Shorter options: challenge one principle at ' + absolute('challenge/') + ', or follow the First Assembly protocol at ' + absolute('assembly/protocol-v1.md') + ' for comparable model runs.',
