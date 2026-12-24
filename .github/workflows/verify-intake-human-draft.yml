@@ -1,0 +1,46 @@
+name: Verify exact JSON draft browser export
+on:
+  push:
+    branches: [dot/verify-intake-human-draft]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Stock and candidate actual FormData export
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin ad34fd62860378b8f00c504e1b85e9f4046e5a79
+          cp assets/intake.js /tmp/candidate-intake.js
+          git cat-file blob ad34fd62860378b8f00c504e1b85e9f4046e5a79:assets/intake.js > assets/intake.js
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/intake-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8765/submit/ >/dev/null && break; sleep 0.2; done
+          cat > scripts/run-draft-fixture.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import { checkIntakeExport } from './intake-export-check.mjs';
+          const browser=await chromium.launch({headless:true});
+          try {
+              const page=await browser.newPage({acceptDownloads:true});
+              await page.goto('http://127.0.0.1:8765/submit/');
+              await checkIntakeExport(page);
+              console.log('Actual browser JSON export checks passed');
+          } finally { await browser.close(); }
+          JS
+          if node scripts/run-draft-fixture.mjs >/tmp/stock.log 2>&1; then cat /tmp/stock.log; exit 1; fi
+          cat /tmp/stock.log
+          grep -F 'Hidden or mismatched AI field: model' /tmp/stock.log
+          cp /tmp/candidate-intake.js assets/intake.js
+          node --check assets/intake.js
+          node scripts/run-draft-fixture.mjs
