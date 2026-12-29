@@ -32,8 +32,8 @@ const motionCss=read('assets/style.css');
 for(const selector of ['dot','caret']){
   const animation=motionCss.match(new RegExp('^\\.'+selector+'\\s*\\{[^}]*\\banimation:\\s*([^;}]+)','m'))?.[1]||'';
   const seconds=Number(animation.match(/(?:^|\s)(\d+(?:\.\d+)?)s(?:\s|$)/)?.[1]);
-  const loops=Number(animation.match(/\s(\d+(?:\.\d+)?)\s*$/)?.[1]);
-  check(Number.isFinite(seconds)&&seconds>0&&Number.isFinite(loops)&&loops>0&&seconds*loops<=5,'.'+selector+': decorative animation must stop within five seconds');
+  const loops=/\binfinite\b/.test(animation)?Infinity:Number(animation.match(/\s(\d+(?:\.\d+)?)\s*$/)?.[1]??1);
+  check(!animation||animation==='none'||(Number.isFinite(seconds)&&seconds>0&&Number.isFinite(loops)&&loops>=0&&seconds*loops<=5),'.'+selector+': decorative animation must stop within five seconds');
 }
 check(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^]*?\.caret\s*,\s*\.dot\s*\{\s*animation:\s*none\s*[;}]/.test(motionCss),'decorative motion must remain disabled for reduced-motion preference');
 if(bad.length){console.error('FAILED:',bad.length,bad.join('\n'));process.exitCode=1}else console.log('PASS: static links, metadata, provenance, image and intake state across '+pages.length+' pages');
