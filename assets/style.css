@@ -19,7 +19,7 @@ button,input,textarea,select{font:inherit}
 .sys-feeds a{color:var(--soft);text-decoration-color:var(--line-2)}
 .sys-feeds a:hover{color:var(--accent)}
 .sys-webmcp{color:var(--ok)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(143,213,165,.12);animation:pulse 2.6s ease-in-out infinite}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(143,213,165,.12);animation:pulse 2.6s ease-in-out 1}
 .header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.18em;white-space:nowrap;text-decoration:none}
 .brand:hover{color:var(--ink)}
@@ -55,7 +55,7 @@ code{overflow-wrap:anywhere}
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding:84px 0 64px}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,var(--line-2) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 45%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse 70% 80% at 72% 45%,#000 15%,transparent 72%)}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.caret{display:inline-block;width:.52em;height:.8em;margin-left:.12em;vertical-align:-.03em;background:var(--accent);animation:blink 1.15s steps(1,end) infinite}
+.caret{display:inline-block;width:.52em;height:.8em;margin-left:.12em;vertical-align:-.03em;background:var(--accent);animation:blink 1.15s steps(1,end) 4}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
 .record{margin:0;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--bg-2);box-shadow:0 40px 90px -50px #000}
 .record-bar,.record figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;font-size:12px;color:var(--muted)}

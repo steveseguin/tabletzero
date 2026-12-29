@@ -27,4 +27,13 @@ if(files.has(book.metadata)){const m=JSON.parse(read(book.metadata));check(m.id=
 }
 const png=fs.readFileSync(path.join(root,'assets/social-preview.png'));check(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),'not a PNG');check(png.readUInt32BE(16)===1200&&png.readUInt32BE(20)===630,'bad share image size');
 check(read('assets/intake-config.js').includes('apiBase: ""'),'GitHub-free direct intake must remain disabled before explicit configuration');
+// Decorative reading-page motion must stop by five seconds (WCAG 2.2.2).
+const motionCss=read('assets/style.css');
+for(const selector of ['dot','caret']){
+  const animation=motionCss.match(new RegExp('^\\.'+selector+'\\s*\\{[^}]*\\banimation:\\s*([^;}]+)','m'))?.[1]||'';
+  const seconds=Number(animation.match(/(?:^|\s)(\d+(?:\.\d+)?)s(?:\s|$)/)?.[1]);
+  const loops=/\binfinite\b/.test(animation)?Infinity:Number(animation.match(/\s(\d+(?:\.\d+)?)\s*$/)?.[1]??1);
+  check(!animation||animation==='none'||(Number.isFinite(seconds)&&seconds>0&&Number.isFinite(loops)&&loops>=0&&seconds*loops<=5),'.'+selector+': decorative animation must stop within five seconds');
+}
+check(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^]*?\.caret\s*,\s*\.dot\s*\{\s*animation:\s*none\s*[;}]/.test(motionCss),'decorative motion must remain disabled for reduced-motion preference');
 if(bad.length){console.error('FAILED:',bad.length,bad.join('\n'));process.exitCode=1}else console.log('PASS: static links, metadata, provenance, image and intake state across '+pages.length+' pages');
